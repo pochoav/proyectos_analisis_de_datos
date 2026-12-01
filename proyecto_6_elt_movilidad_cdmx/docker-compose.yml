@@ -1,0 +1,42 @@
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+    image: cdmx-mobility-airflow:local
+    command: standalone
+    user: "${AIRFLOW_UID:-50000}:0"
+    env_file:
+      - .env
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      DBT_PROFILES_DIR: /opt/airflow/.dbt
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "False"
+      GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/.config/gcloud/application_default_credentials.json
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./docker/airflow/state:/opt/airflow
+      - ./orchestration/dags:/opt/airflow/dags:ro
+      - ./scripts:/opt/airflow/scripts:ro
+      - ./config:/opt/airflow/config:ro
+      - ./dbt_project:/opt/airflow/dbt_project
+      - ./docker/dbt:/opt/airflow/.dbt:ro
+      - "${HOME}/.config/gcloud/application_default_credentials.json:/home/airflow/.config/gcloud/application_default_credentials.json:ro"
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    image: cdmx-mobility-dashboard:local
+    env_file:
+      - .env
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /root/.config/gcloud/application_default_credentials.json
+    ports:
+      - "8501:8501"
+    volumes:
+      - "${HOME}/.config/gcloud/application_default_credentials.json:/root/.config/gcloud/application_default_credentials.json:ro"

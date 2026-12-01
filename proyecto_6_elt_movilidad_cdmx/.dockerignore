@@ -1,0 +1,11 @@
+.git
+.env
+docker/airflow/state
+logs
+dbt_project/target
+dbt_project/logs
+dbt_project/dbt_packages
+__pycache__
+*.pyc
+*.md
+architecture_diagram.png

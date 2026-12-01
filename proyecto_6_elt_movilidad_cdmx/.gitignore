@@ -1,0 +1,20 @@
+# Secretos y entorno
+.env
+application_default_credentials.json
+*credentials*.json
+*.generated
+
+# Estado local de Airflow (solo se conserva .gitkeep)
+docker/airflow/state/*
+!docker/airflow/state/.gitkeep
+
+# Logs y artefactos
+logs/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
