@@ -21,3 +21,4 @@ __pycache__/
 
 # Paquetes binarios descargables para la instalación de dbt
 /docker/airflow/wheels/*.whl
+reports/
